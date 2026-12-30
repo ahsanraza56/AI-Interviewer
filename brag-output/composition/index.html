@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, initial-scale=1.0" />
+    <title>InterviewAI — Launch Video</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #020617;
+        color: #f8fafc;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      #composition {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #020617;
+      }
+
+      .ambient-bg {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(circle at 18% 20%, rgba(99, 102, 241, 0.22), transparent 45%),
+          radial-gradient(circle at 82% 80%, rgba(16, 185, 129, 0.14), transparent 45%),
+          #020617;
+      }
+
+      .scene {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 80px 120px;
+      }
+
+      .scene-1 {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .scene-2,
+      .scene-3,
+      .scene-4 {
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 22px;
+        border-radius: 999px;
+        border: 1px solid rgba(129, 140, 248, 0.45);
+        background: rgba(49, 46, 129, 0.35);
+        color: #c7d2fe;
+        font-size: 22px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+
+      .hook-title {
+        margin-top: 32px;
+        font-size: 76px;
+        font-weight: 800;
+        line-height: 1.12;
+        text-align: center;
+        color: #ffffff;
+        max-width: 1360px;
+        letter-spacing: -0.02em;
+      }
+
+      .hook-accent {
+        color: #a5b4fc;
+      }
+
+      .brand-lockup {
+        margin-top: 48px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .logo-box {
+        width: 68px;
+        height: 68px;
+        border-radius: 18px;
+        background: #4f46e5;
+        color: #ffffff;
+        font-size: 28px;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 18px 40px rgba(79, 70, 229, 0.35);
+      }
+
+      .brand-name {
+        font-size: 44px;
+        font-weight: 700;
+        color: #ffffff;
+        letter-spacing: -0.02em;
+      }
+
+      .section-kicker {
+        font-size: 22px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: #a5b4fc;
+        margin-bottom: 14px;
+      }
+
+      .section-heading {
+        font-size: 54px;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 44px;
+        text-align: center;
+        letter-spacing: -0.02em;
+      }
+
+      .setup-grid {
+        width: 1460px;
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 36px;
+      }
+
+      .card {
+        background: #0f172a;
+        border: 1px solid #334155;
+        border-radius: 28px;
+        padding: 40px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      }
+
+      .field-label {
+        font-size: 20px;
+        font-weight: 600;
+        color: #cbd5e1;
+        margin-bottom: 10px;
+      }
+
+      .field-box {
+        background: #020617;
+        border: 1px solid #334155;
+        border-radius: 16px;
+        padding: 18px 22px;
+        font-size: 24px;
+        color: #f8fafc;
+        margin-bottom: 24px;
+      }
+
+      .upload-box {
+        background: #020617;
+        border: 2px dashed #4f46e5;
+        border-radius: 18px;
+        padding: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .upload-file {
+        font-size: 24px;
+        font-weight: 600;
+        color: #6ee7b7;
+      }
+
+      .upload-meta {
+        font-size: 19px;
+        color: #cbd5e1;
+      }
+
+      .score-big {
+        font-size: 84px;
+        font-weight: 800;
+        color: #34d399;
+        line-height: 1;
+        margin: 18px 0 28px;
+      }
+
+      .score-denom {
+        font-size: 32px;
+        font-weight: 500;
+        color: #94a3b8;
+      }
+
+      .skill-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 16px;
+      }
+
+      .skill-chip {
+        padding: 10px 18px;
+        border-radius: 12px;
+        background: #064e3b;
+        border: 1px solid #10b981;
+        color: #ecfdf5;
+        font-size: 20px;
+        font-weight: 600;
+      }
+
+      .room-grid {
+        width: 1580px;
+        display: grid;
+        grid-template-columns: 1.25fr 0.95fr;
+        gap: 32px;
+      }
+
+      .video-tile {
+        background: #0f172a;
+        border: 1px solid #334155;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      }
+
+      .interviewer-stage {
+        position: relative;
+        height: 490px;
+        background: #e2e8f0;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      .interviewer-stage img {
+        height: 470px;
+        width: auto;
+        object-fit: contain;
+        animation: gentleBreath 3.6s ease-in-out infinite;
+      }
+
+      @keyframes gentleBreath {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-3px); }
+      }
+
+      .tile-badge {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        padding: 8px 18px;
+        border-radius: 999px;
+        background: #020617;
+        border: 1px solid #475569;
+        color: #f8fafc;
+        font-size: 19px;
+        font-weight: 600;
+      }
+
+      .speaking-badge {
+        position: absolute;
+        bottom: 20px;
+        right: 20px;
+        padding: 8px 18px;
+        border-radius: 999px;
+        background: #4338ca;
+        border: 1px solid #818cf8;
+        color: #ffffff;
+        font-size: 19px;
+        font-weight: 600;
+      }
+
+      .caption-bar {
+        padding: 24px 28px;
+        background: #020617;
+        border-top: 1px solid #1e293b;
+      }
+
+      .caption-label {
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #a5b4fc;
+        margin-bottom: 8px;
+      }
+
+      .caption-text {
+        font-size: 23px;
+        line-height: 1.45;
+        color: #f1f5f9;
+      }
+
+      .candidate-stage {
+        position: relative;
+        height: 330px;
+        background: #020617;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-bottom: 1px solid #1e293b;
+      }
+
+      .candidate-avatar {
+        width: 112px;
+        height: 112px;
+        border-radius: 999px;
+        background: #1e293b;
+        border: 2px solid #4f46e5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 36px;
+        font-weight: 700;
+        color: #e0e7ff;
+      }
+
+      .controls-bar {
+        padding: 20px 26px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #020617;
+      }
+
+      .ctrl-group {
+        display: flex;
+        gap: 12px;
+      }
+
+      .ctrl-pill {
+        padding: 9px 16px;
+        border-radius: 12px;
+        background: #0f172a;
+        border: 1px solid #334155;
+        color: #f1f5f9;
+        font-size: 18px;
+        font-weight: 600;
+      }
+
+      .mic-meter {
+        width: 140px;
+        height: 12px;
+        border-radius: 999px;
+        background: #1e293b;
+        overflow: hidden;
+      }
+
+      .mic-fill {
+        width: 72%;
+        height: 100%;
+        background: #34d399;
+        border-radius: 999px;
+      }
+
+      .status-card {
+        margin-top: 24px;
+        background: #0f172a;
+        border: 1px solid #334155;
+        border-radius: 22px;
+        padding: 26px 28px;
+      }
+
+      .status-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+
+      .status-title {
+        font-size: 22px;
+        font-weight: 700;
+        color: #ffffff;
+      }
+
+      .status-live {
+        font-size: 19px;
+        font-weight: 600;
+        color: #6ee7b7;
+      }
+
+      .status-desc {
+        font-size: 19px;
+        line-height: 1.45;
+        color: #cbd5e1;
+      }
+
+      .scorecard-wrap {
+        width: 1480px;
+        background: #0f172a;
+        border: 1px solid #334155;
+        border-radius: 28px;
+        padding: 44px;
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.5);
+      }
+
+      .scorecard-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 34px;
+      }
+
+      .cand-name {
+        font-size: 42px;
+        font-weight: 800;
+        color: #ffffff;
+      }
+
+      .cand-role {
+        font-size: 22px;
+        color: #cbd5e1;
+        margin-top: 6px;
+      }
+
+      .share-btn {
+        padding: 14px 26px;
+        border-radius: 14px;
+        background: #312e81;
+        border: 1px solid #818cf8;
+        color: #ffffff;
+        font-size: 20px;
+        font-weight: 600;
+      }
+
+      .scores-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+
+      .metric-box {
+        background: #020617;
+        border: 1px solid #334155;
+        border-radius: 20px;
+        padding: 28px;
+      }
+
+      .metric-box-highlight {
+        background: #1e1b4b;
+        border: 1px solid #6366f1;
+        border-radius: 20px;
+        padding: 28px;
+      }
+
+      .metric-label {
+        font-size: 18px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #cbd5e1;
+      }
+
+      .metric-val-green {
+        margin-top: 12px;
+        font-size: 56px;
+        font-weight: 800;
+        color: #34d399;
+      }
+
+      .metric-val-indigo {
+        margin-top: 12px;
+        font-size: 56px;
+        font-weight: 800;
+        color: #a5b4fc;
+      }
+
+      .metric-val-white {
+        margin-top: 12px;
+        font-size: 56px;
+        font-weight: 800;
+        color: #ffffff;
+      }
+
+      .outro-footer {
+        margin-top: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+      }
+
+      .outro-tagline {
+        font-size: 32px;
+        font-weight: 600;
+        color: #e2e8f0;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="composition"
+      data-composition-id="interviewai-brag"
+      data-width="1920"
+      data-height="1080"
+      data-fps="30"
+      data-duration="20"
+    >
+      <div class="ambient-bg"></div>
+
+      <!-- Background Music & SFX -->
+      <audio
+        id="bg-music"
+        class="clip"
+        src="assets/music/happy-beats-business-moves-vol-1-by-ende-dot-app.mp3"
+        data-start="0"
+        data-duration="20"
+        data-volume="0.22"
+        data-fade-in="0.8"
+        data-fade-out="1.5"
+      ></audio>
+      <audio
+        id="sfx-upload-click"
+        class="clip"
+        src="assets/sfx/interface/click_002.ogg"
+        data-start="4.8"
+        data-duration="0.6"
+        data-volume="0.45"
+      ></audio>
+      <audio
+        id="sfx-call-switch"
+        class="clip"
+        src="assets/sfx/ui/switch10.ogg"
+        data-start="9.4"
+        data-duration="0.6"
+        data-volume="0.4"
+      ></audio>
+      <audio
+        id="sfx-score-bong"
+        class="clip"
+        src="assets/sfx/interface/bong_001.ogg"
+        data-start="15.4"
+        data-duration="1.2"
+        data-volume="0.45"
+      ></audio>
+
+      <!-- Scene 1: Hook & Brand Reveal (0s - 4s) -->
+      <section id="scene-hook" class="scene scene-1 clip" data-start="0" data-duration="4">
+        <div class="pill">2D &amp; 3D AI Video Interviewer</div>
+        <h1 class="hook-title">
+          Your resume says you know it.<br />
+          <span class="hook-accent">Can you defend it live?</span>
+        </h1>
+        <div class="brand-lockup">
+          <div class="logo-box">AI</div>
+          <div class="brand-name">InterviewAI</div>
+        </div>
+      </section>
+
+      <!-- Scene 2: Resume Setup & Instant Scoring (4s - 9s) -->
+      <section id="scene-setup" class="scene scene-2 clip" data-start="4" data-duration="5">
+        <div class="section-kicker">Step 1 &middot; Resume Intelligence</div>
+        <h2 class="section-heading">Upload your PDF. Get tailored questions.</h2>
+        <div class="setup-grid">
+          <div class="card">
+            <div class="field-label">Full Name</div>
+            <div class="field-box">Jordan Rivera</div>
+            <div class="field-label">Target Role</div>
+            <div class="field-box">Senior Full-Stack Engineer</div>
+            <div class="field-label">Resume (PDF)</div>
+            <div class="upload-box">
+              <span class="upload-file">jordan_rivera_resume.pdf</span>
+              <span class="upload-meta">214 KB &middot; Parsed</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="field-label">Instant Resume Fit Score</div>
+            <div class="score-big">
+              84<span class="score-denom">/100</span>
+            </div>
+            <div class="field-label">Matched Skills</div>
+            <div class="skill-row">
+              <span class="skill-chip">TypeScript</span>
+              <span class="skill-chip">Next.js 15</span>
+              <span class="skill-chip">PostgreSQL</span>
+              <span class="skill-chip">System Design</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scene 3: Live Split-Screen Interview Room (9s - 15s) -->
+      <section id="scene-interview" class="scene scene-3 clip" data-start="9" data-duration="6">
+        <div class="section-kicker">Step 2 &middot; Live Video Interview</div>
+        <h2 class="section-heading">Face-to-face technical questioning</h2>
+        <div class="room-grid">
+          <div class="video-tile">
+            <div class="interviewer-stage">
+              <img src="assets/interviewer.png" alt="AI Technical Interviewer" />
+              <div class="tile-badge">AI Technical Interviewer</div>
+              <div class="speaking-badge">Speaking</div>
+            </div>
+            <div class="caption-bar">
+              <div class="caption-label">Live Captions</div>
+              <div class="caption-text">
+                Explain how you prevented stale reads in your distributed cache
+                under high write concurrency.
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="video-tile">
+              <div class="candidate-stage">
+                <div class="tile-badge">You (Jordan Rivera)</div>
+                <div class="candidate-avatar">JR</div>
+              </div>
+              <div class="controls-bar">
+                <div class="ctrl-group">
+                  <span class="ctrl-pill">Mic On</span>
+                  <span class="ctrl-pill">Cam On</span>
+                </div>
+                <div class="mic-meter">
+                  <div class="mic-fill"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="status-card">
+              <div class="status-row">
+                <span class="status-title">Interview Session</span>
+                <span class="status-live">In Progress</span>
+              </div>
+              <p class="status-desc">
+                Real-time audio &amp; webcam streaming with automatic answer
+                evaluation.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scene 4: Composite Scorecard & Outro (15s - 20s) -->
+      <section id="scene-scorecard" class="scene scene-4 clip" data-start="15" data-duration="5">
+        <div class="scorecard-wrap">
+          <div class="scorecard-top">
+            <div>
+              <div class="cand-name">Jordan Rivera</div>
+              <div class="cand-role">Target Role: Senior Full-Stack Engineer</div>
+            </div>
+            <div class="share-btn">Copy Shareable Link</div>
+          </div>
+
+          <div class="scores-3">
+            <div class="metric-box">
+              <div class="metric-label">Resume Score (35%)</div>
+              <div class="metric-val-green">84/100</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Interview Knowledge (65%)</div>
+              <div class="metric-val-indigo">90/100</div>
+            </div>
+            <div class="metric-box-highlight">
+              <div class="metric-label">Composite Score</div>
+              <div class="metric-val-white">88/100</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="outro-footer">
+          <div class="logo-box">AI</div>
+          <div class="brand-name">InterviewAI</div>
+          <div class="outro-tagline">&mdash; Ace your next interview.</div>
+        </div>
+      </section>
+    </div>
+    <script>
+      (function () {
+        const DURATION = 20;
+        const scenes = [
+          { el: document.getElementById("scene-hook"), start: 0, end: 4 },
+          { el: document.getElementById("scene-setup"), start: 4, end: 9 },
+          { el: document.getElementById("scene-interview"), start: 9, end: 15 },
+          { el: document.getElementById("scene-scorecard"), start: 15, end: 20 },
+        ];
+
+        function seekTo(t) {
+          const time = Math.max(0, Math.min(DURATION, Number(t) || 0));
+          for (const s of scenes) {
+            if (!s.el) continue;
+            const active = time >= s.start && (time < s.end || (s.end === DURATION && time <= DURATION));
+            if (!active) {
+              s.el.style.opacity = "0";
+              s.el.style.visibility = "hidden";
+              continue;
+            }
+            s.el.style.visibility = "visible";
+            const local = time - s.start;
+            const fadeIn = s.start === 0 ? 1 : Math.min(1, local / 0.35);
+            const fadeOut = s.end === DURATION ? 1 : Math.min(1, (s.end - time) / 0.35);
+            const op = Math.max(0, Math.min(fadeIn, fadeOut));
+            s.el.style.opacity = String(op);
+            const ty = s.start === 0 ? 0 : (1 - fadeIn) * 16;
+            s.el.style.transform = "translateY(" + ty.toFixed(2) + "px)";
+          }
+        }
+
+        seekTo(0);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["interviewai-brag"] = {
+          duration: () => DURATION,
+          totalDuration: () => DURATION,
+          seek: seekTo,
+          pause: () => {},
+          play: () => {},
+        };
+      })();
+    </script>
+  </body>
+</html>

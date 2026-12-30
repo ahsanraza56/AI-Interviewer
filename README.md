@@ -1,36 +1,29 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# InterviewAI
+
+AI-powered resume analyzer and live video mock interviewer built with Next.js 15, TypeScript, Tailwind CSS, Supabase, Three.js, Groq, and Gemini Live.
+
+## Launch Demo
+
+[Watch the InterviewAI Launch Video](brag-output/brag.mp4)
+
+<video src="brag-output/brag.mp4" controls width="100%"></video>
+
+## Features
+
+- **Authentication & Dashboard:** Email/password sign-up and login with Supabase Auth, plus a candidate dashboard tracking past interviews and scores.
+- **Resume Analysis (`/setup`):** Upload a PDF resume and target role to receive an instant 0–100 fit score, matched/missing skills, and 6 tailored interview questions.
+- **Live Video Interview Room (`/interview/[id]`):** Split-screen video call with an audio-reactive 3D GLB interviewer (`passport photo.glb`), live captions, webcam/mic streaming, and automatic silence progression.
+- **Shareable Scorecard (`/results/[id]`):** Composite score (35% Resume + 65% Interview Knowledge), topic-by-topic breakdown of resume claims vs. live answers, key concepts expected, and a public shareable link.
 
 ## Getting Started
 
-First, run the development server:
+1. Copy `.env.local.example` to `.env.local` and fill in your Supabase, Gemini, and Groq API keys.
+2. Run `supabase/schema.sql` in your Supabase SQL Editor to create the `interviews` table, RLS policies, and `resumes` storage bucket.
+3. Install dependencies and start the development server:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Open [http://localhost:3000](http://localhost:3000) in your browser.

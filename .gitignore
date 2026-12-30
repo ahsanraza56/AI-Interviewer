@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# brag intermediate artifacts (keep brag.mp4 tracked for README)
+brag-output/composition/
+brag-output/*.jpg
+brag-output/*.md
+brag-output/*.txt
+.agents/
